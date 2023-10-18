@@ -47,8 +47,7 @@ public class AppStateClonedAppsBridge extends AppStateBaseBridge{
             Callback callback) {
         super(appState, callback);
         mContext = context;
-        mAllowedApps = Arrays.asList(mContext.getResources()
-                .getStringArray(com.android.internal.R.array.cloneable_apps));
+        mAllowedApps = ClonedAppsUtil.getCloneableAppListStr(mContext);
     }
 
     @Override
