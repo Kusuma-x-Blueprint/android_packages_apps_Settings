@@ -163,4 +163,8 @@
     <!-- Multi Audio Focus -->
     <string name="multi_audio_focus_title">Multi-audio focus</string>
     <string name="multi_audio_focus_summary">Allow multiple apps to play audio simultaneously</string>
+
+    <!-- IME space -->
+    <string name="show_ime_space_title">Show navigation button</string>
+    <string name="show_ime_space_summary">For keyboard</string>
 </resources>
