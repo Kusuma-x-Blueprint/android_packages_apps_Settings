@@ -17,6 +17,8 @@
 package com.android.settings.sound;
 
 import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.Resources;
 
 import com.android.settings.R;
 import com.android.settings.core.TogglePreferenceController;
@@ -25,6 +27,10 @@ import lineageos.providers.LineageSettings;
 import org.lineageos.internal.util.DeviceKeysConstants;
 
 public class SwapVolumeButtonsPreferenceController extends TogglePreferenceController {
+
+    private static final String LINEAGEPARTS_PACKAGE = "org.lineageos.lineageparts";
+    private static final String CONFIG_VOLUME_ROCKER_ORIENTATION =
+            "config_volumeRockerVsDisplayOrientation";
 
     public SwapVolumeButtonsPreferenceController(Context context, String key) {
         super(context, key);
@@ -48,10 +54,24 @@ public class SwapVolumeButtonsPreferenceController extends TogglePreferenceContr
 
     @Override
     public boolean setChecked(boolean isChecked) {
-        int value = isChecked ? mContext.getResources().getInteger(
-                R.integer.config_volumeRockerVsDisplayOrientation) : 0;
+        int value = isChecked ? getVolumeRockerOrientation(mContext) : 0;
         return LineageSettings.System.putInt(mContext.getContentResolver(),
                 LineageSettings.System.SWAP_VOLUME_KEYS_ON_ROTATION, value);
+    }
+
+    private static int getVolumeRockerOrientation(Context context) {
+        try {
+            final Resources res = context.getPackageManager()
+                    .getResourcesForApplication(LINEAGEPARTS_PACKAGE);
+            final int resId = res.getIdentifier(
+                    CONFIG_VOLUME_ROCKER_ORIENTATION, "integer", LINEAGEPARTS_PACKAGE);
+            if (resId != 0) {
+                return res.getInteger(resId);
+            }
+        } catch (PackageManager.NameNotFoundException | Resources.NotFoundException e) {
+            // Fall through to default
+        }
+        return 1;
     }
 
     @Override
