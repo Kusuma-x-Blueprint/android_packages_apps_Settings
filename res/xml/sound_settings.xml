@@ -111,13 +111,16 @@
             android:order="-100"
             settings:controller="com.android.settings.sound.SwapVolumeButtonsPreferenceController"/>
 
-        <ListPreference
+        <lineageos.preference.LineageSecureSettingListPreference
             android:key="volume_panel_on_left"
             android:title="@string/volume_panel_position_title"
             android:entries="@array/volume_panel_position_entries"
             android:entryValues="@array/volume_panel_position_values"
+            android:defaultValue="0"
+            android:summary="%s"
             android:order="-90"
-            settings:controller="com.android.settings.sound.VolumePanelPositionPreferenceController"/>
+            settings:requiresConfig="@*lineageos.platform:integer/config_deviceHardwareKeys"
+            settings:requiresConfigMask="64"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <!-- Vibrations and haptics category -->

@@ -51,6 +51,7 @@ import com.android.settingslib.preference.UtilsKt;
 import com.android.settingslib.search.SearchIndexable;
 
 import org.jetbrains.annotations.NotNull;
+import org.lineageos.internal.util.DeviceKeysConstants;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -61,6 +62,7 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
     private static final String TAG = "SoundSettings";
 
     private static final String SELECTED_PREFERENCE_KEY = "selected_preference";
+    private static final String KEY_VOLUME_PANEL_ON_LEFT = "volume_panel_on_left";
     private static final int REQUEST_CODE = 200;
     private static final int SAMPLE_CUTOFF = 2000;  // manually cap sample playback at 2 seconds
 
@@ -297,6 +299,17 @@ public class SoundSettings extends DashboardFragment implements OnActivityResult
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
             new BaseSearchIndexProvider(R.xml.sound_settings) {
+
+                @Override
+                public List<String> getNonIndexableKeys(Context context) {
+                    final List<String> keys = super.getNonIndexableKeys(context);
+                    final int deviceKeys = context.getResources().getInteger(
+                            org.lineageos.platform.internal.R.integer.config_deviceHardwareKeys);
+                    if ((deviceKeys & DeviceKeysConstants.KEY_MASK_VOLUME) == 0) {
+                        keys.add(KEY_VOLUME_PANEL_ON_LEFT);
+                    }
+                    return keys;
+                }
 
                 @Override
                 public List<AbstractPreferenceController> createPreferenceControllers(
