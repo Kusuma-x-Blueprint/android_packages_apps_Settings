@@ -255,6 +255,12 @@
             android:title="@string/tap_to_wake"
             android:summary="@string/tap_to_wake_summary"/>
 
+        <SwitchPreferenceCompat
+            android:key="tap_to_wake_ambient"
+            android:title="@string/doze_gesture_ambient_title"
+            android:summary="@string/doze_gesture_ambient_summary"
+            android:dependency="tap_to_wake"/>
+
         <!-- Prevent accidental wake-up -->
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="proximity_on_wake"
