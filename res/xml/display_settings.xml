@@ -255,11 +255,10 @@
             android:title="@string/tap_to_wake"
             android:summary="@string/tap_to_wake_summary"/>
 
-        <SwitchPreferenceCompat
-            android:key="tap_to_wake_ambient"
-            android:title="@string/doze_gesture_ambient_title"
-            android:summary="@string/doze_gesture_ambient_summary"
-            android:dependency="tap_to_wake"/>
+        <lineageos.preference.extra.LineagePartsPrimarySwitchPreference
+            android:key="tap_to_wake_settings"
+            settings:replacesKey="tap_to_wake"
+            settings:requiresConfig="@*android:bool/config_supportDoubleTapWake" />
 
         <!-- Prevent accidental wake-up -->
         <lineageos.preference.LineageSystemSettingSwitchPreference
