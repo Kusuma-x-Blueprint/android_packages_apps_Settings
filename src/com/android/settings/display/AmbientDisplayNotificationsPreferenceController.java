@@ -32,7 +32,7 @@ import com.android.settings.display.AmbientDisplaySettingsController;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settingslib.core.instrumentation.MetricsFeatureProvider;
 
-import com.android.settings.custom.preference.SecureSettingSwitchPreference;
+import lineageos.preference.SecureSettingSwitchPreference;
 
 public class AmbientDisplayNotificationsPreferenceController extends
         TogglePreferenceController implements Preference.OnPreferenceChangeListener {
