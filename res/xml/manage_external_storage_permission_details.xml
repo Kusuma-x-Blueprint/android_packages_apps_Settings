@@ -20,9 +20,17 @@
     android:key="manage_external_storage_permission_details"
     android:title="@string/manage_external_storage_title">
 
-    <com.android.settings.widget.FilterTouchesSwitchPreference
-        android:key="app_ops_settings_switch"
-        android:title="@string/permit_manage_external_storage"/>
+    <com.android.settingslib.widget.SelectorWithWidgetPreference
+        android:key="allow_all_files_radio"
+        android:title="@string/manage_external_storage_allow" />
+
+    <com.android.settings.applications.appinfo.ManageExternalStorageDetails$LimitedStorageRadioPreference
+        android:key="allow_limited_files_radio"
+        android:title="@string/manage_external_storage_allow_limited" />
+
+    <com.android.settingslib.widget.SelectorWithWidgetPreference
+        android:key="deny_all_files_radio"
+        android:title="@string/manage_external_storage_deny" />
 
     <com.android.settingslib.widget.FooterPreference
         android:title="@string/allow_manage_external_storage_description"

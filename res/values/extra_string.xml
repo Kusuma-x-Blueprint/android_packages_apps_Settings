@@ -177,4 +177,10 @@
     <string name="wifi_timeout">Wi-Fi timeout</string>
     <string name="wifi_timeout_summary">Don\'t turn off Wi-Fi automatically</string>
     <string name="wifi_timeout_summary_auto">Wi-Fi will turn off after <xliff:g id="timeout_description">%1$s</xliff:g> if no network connected</string>
+
+    <!-- Limited storage access -->
+    <string name="manage_external_storage_allow">Allow</string>
+    <string name="manage_external_storage_allow_limited">Allow limited access</string>
+    <string name="manage_external_storage_deny">Don\'t allow</string>
+    <string name="manage_external_storage_summary_limited">Limited access</string>
 </resources>
