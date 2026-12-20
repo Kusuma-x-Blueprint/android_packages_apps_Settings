@@ -327,6 +327,8 @@ public class SystemNavigationGestureSettings extends RadioButtonPickerFragment i
                 videoPref.setLottieAnimationResId(R.raw.lottie_system_nav_2_button);
                 break;
             case KEY_SYSTEM_NAV_PHYSICAL_BUTTONS:
+                videoPref.setLottieAnimationResId(R.raw.lottie_system_nav_physical_button);
+                break;
             case KEY_SYSTEM_NAV_3BUTTONS:
                 videoPref.setLottieAnimationResId(R.raw.lottie_system_nav_3_button);
                 break;
