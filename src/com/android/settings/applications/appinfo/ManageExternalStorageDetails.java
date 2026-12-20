@@ -23,14 +23,11 @@ import android.os.Bundle;
 import android.os.UserHandle;
 import android.provider.Settings;
 import android.text.TextUtils;
-import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 
 import androidx.appcompat.app.AlertDialog;
-import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
 import com.android.settings.applications.AppInfoWithHeader;
@@ -271,28 +268,5 @@ public class ManageExternalStorageDetails extends AppInfoWithHeader
             return context.getString(R.string.manage_external_storage_summary_limited);
         }
         return context.getString(R.string.app_permission_summary_not_allowed);
-    }
-
-    /**
-     * Radio preference displaying a pencil edit icon in its right-side extra widget.
-     */
-    public static class LimitedStorageRadioPreference extends SelectorWithWidgetPreference {
-        public LimitedStorageRadioPreference(Context context, AttributeSet attrs) {
-            super(context, attrs);
-        }
-
-        public LimitedStorageRadioPreference(Context context) {
-            super(context);
-        }
-
-        @Override
-        public void onBindViewHolder(PreferenceViewHolder holder) {
-            super.onBindViewHolder(holder);
-            final View extraWidget = holder.findViewById(
-                    com.android.settingslib.widget.preference.selector.R.id.selector_extra_widget);
-            if (extraWidget instanceof ImageView) {
-                ((ImageView) extraWidget).setImageResource(R.drawable.ic_edit);
-            }
-        }
     }
 }

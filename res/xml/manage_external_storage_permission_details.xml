@@ -24,7 +24,7 @@
         android:key="allow_all_files_radio"
         android:title="@string/manage_external_storage_allow" />
 
-    <com.android.settings.applications.appinfo.ManageExternalStorageDetails$LimitedStorageRadioPreference
+    <com.android.settings.applications.appinfo.LimitedStorageRadioPreference
         android:key="allow_limited_files_radio"
         android:title="@string/manage_external_storage_allow_limited" />
 
