@@ -54,6 +54,8 @@ public class ManageExternalStorageDetails extends AppInfoWithHeader
 
     private static final String SETTING_LIMITED_STORAGE_PACKAGES =
             "limited_storage_access_packages";
+    private static final String GROUP_ALL_FILES = "all_files";
+    private static final String[] ALL_GROUPS = { "visual", "aural", "storage", "all_files" };
     private static final String ACTION_MANAGE_LIMITED_STORAGE_ACCESS =
             "android.settings.ACTION_MANAGE_LIMITED_STORAGE_ACCESS";
 
@@ -211,8 +213,9 @@ public class ManageExternalStorageDetails extends AppInfoWithHeader
         if (TextUtils.isEmpty(raw)) {
             return false;
         }
-        for (String pkg : raw.split(":")) {
-            if (packageName.equals(pkg)) {
+        final String target = packageName + "|" + GROUP_ALL_FILES;
+        for (String entry : raw.split(":")) {
+            if (packageName.equals(entry) || target.equals(entry)) {
                 return true;
             }
         }
@@ -226,20 +229,32 @@ public class ManageExternalStorageDetails extends AppInfoWithHeader
         }
         final String raw = Settings.Secure.getString(
                 context.getContentResolver(), SETTING_LIMITED_STORAGE_PACKAGES);
-        final Set<String> pkgs = new LinkedHashSet<>();
+        final Set<String> entries = new LinkedHashSet<>();
         if (!TextUtils.isEmpty(raw)) {
-            for (String pkg : raw.split(":")) {
-                if (!TextUtils.isEmpty(pkg)) {
-                    pkgs.add(pkg);
+            for (String entry : raw.split(":")) {
+                if (!TextUtils.isEmpty(entry)) {
+                    entries.add(entry);
                 }
             }
         }
-        final boolean changed = enabled ? pkgs.add(packageName) : pkgs.remove(packageName);
+        boolean changed = false;
+        if (entries.remove(packageName)) {
+            for (String group : ALL_GROUPS) {
+                entries.add(packageName + "|" + group);
+            }
+            changed = true;
+        }
+        final String target = packageName + "|" + GROUP_ALL_FILES;
+        if (enabled) {
+            if (entries.add(target)) changed = true;
+        } else {
+            if (entries.remove(target)) changed = true;
+        }
         if (changed) {
             Settings.Secure.putString(
                     context.getContentResolver(),
                     SETTING_LIMITED_STORAGE_PACKAGES,
-                    TextUtils.join(":", pkgs));
+                    TextUtils.join(":", entries));
         }
     }
 
